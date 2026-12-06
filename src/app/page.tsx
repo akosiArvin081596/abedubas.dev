@@ -325,6 +325,16 @@ const arrayRows = (list: readonly string[]) =>
 // The AI tools Arvin pairs with: the terminal's `ai --pair` and engineer.ts.
 const AI_PEERS = ["Claude Code (CLI)", "Cursor AI", "Gemini", "ChatGPT"];
 
+// What Arvin builds with AI, for engineer.ts: the AI Engineering skills in
+// short, as StackSection lists them.
+const AI_BUILDS = [
+  "agents & tool use",
+  "structured output",
+  "RAG",
+  "multimodal input",
+  "image & video generation",
+];
+
 const engineerTs: Token[][] = [
   [["export", "keyword"], [" "], ["const", "keyword"], [" "], ["engineer", "title"], [" = {"]],
   [["  "], ["name", "property"], [": "], ['"Arvin Baghari Edubas"', "string"], [","]],
@@ -350,6 +360,9 @@ const engineerTs: Token[][] = [
     ...AI_PEERS.flatMap((tool): Token[] => [[`"${tool}"`, "string"], [", "]]).slice(0, -1),
     ["],"],
   ],
+  [["  "], ["aiBuilds", "property"], [": ["]],
+  ...arrayRows(AI_BUILDS),
+  [["  ],"]],
   [["  "], ["available", "property"], [": "], ["true", "literal"], [","]],
   [["} "], ["as", "keyword"], [" "], ["const", "keyword"], [";"]],
 ];
