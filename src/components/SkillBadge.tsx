@@ -43,7 +43,12 @@ export function SkillBadge({ name, revealItem = false, compact = false, glyph }:
       data-reveal-item={revealItem ? "" : undefined}
       style={style}
       className={`skill-badge inline-flex items-center rounded-lg border border-border bg-card font-medium text-card-foreground ${
-        compact ? "gap-1.5 px-2 py-1 text-xs short:py-0.5 tight:gap-1 tight:px-1.5 tight:text-[11px]" : "gap-2 px-4 py-2 text-sm"
+        compact
+          ? "gap-1.5 px-2 py-1 text-xs short:py-0.5 tight:gap-1 tight:px-1.5 tight:text-[11px]"
+          : // Full size steps down on short screens, and on narrow laptops
+            // up to 959px tall (StackSection's `mid` band), so the AI
+            // groups' longest card still fits one screen there.
+            "gap-2 px-4 py-2 text-sm short:gap-1.5 short:px-3 short:py-1 tight:px-2 tight:py-0.5 tight:text-xs [@media(max-width:1279px)_and_(min-height:821px)_and_(max-height:959px)]:lg:py-1.5"
       } ${mark ? "skill-badge-brand" : ""}`}
     >
       {mark ? (

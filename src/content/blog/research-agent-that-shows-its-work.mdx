@@ -1,0 +1,61 @@
+---
+title: "A Research Agent That Shows Its Work"
+description: "How I built a Claude agent that searches and reads the web, streams each step to the screen, and returns a shortlist the app can trust."
+date: "2026-12-06"
+tags: ["AI Agents", "Claude API", "TypeScript", "Structured Output"]
+---
+
+A city music festival needed sponsors, and finding them was slow. Someone had to search for local businesses, read their websites, judge whether each one fit an arts event, and work out who to contact. I built a tool that hands that research to an agent. You pick a category and an area, and it returns a scored shortlist of real businesses with public ways to reach them.
+
+The model call was the easy part. Most of the work went into making the agent's output something the app could trust, and making a long wait feel like progress instead of a frozen screen.
+
+## The agent loop
+
+The agent runs on the Claude API with two server-side tools: web search and web fetch. Each run can make up to 8 searches and read up to 12 pages, keeping costs predictable and stopping it from wandering.
+
+With server tools, a long research turn can end with a `pause_turn` stop reason, which means the model needs another round trip to keep going. The loop sends the conversation back with the partial answer attached and continues, up to five times. After that, it works with what it has. A hard ceiling beats an agent that runs until someone notices the bill.
+
+Here is the shape of that loop, simplified. `runTurn` stands in for the streaming call.
+
+```ts
+for (let turn = 0; turn <= MAX_CONTINUATIONS; turn++) {
+  const final = await runTurn(messages);
+  if (final.stop_reason === "pause_turn" && turn < MAX_CONTINUATIONS) {
+    messages.push({ role: "assistant", content: final.content });
+    continue;
+  }
+  return final;
+}
+```
+
+## Two schemas, not one
+
+The agent returns its answer as structured output, checked against a Zod schema. I keep two versions of that schema on purpose.
+
+The one I give the model is lenient. Fields can be null, and the fit score has no range. If the model scores a business 105 or leaves out a website, the answer still comes through instead of failing the whole run.
+
+The app uses a strict one. Every candidate goes through a normalizer that trims and caps each text field, keeps only safe http and https links, clamps the score between 0 and 100, and validates the result. Anything it can't make valid is dropped. The model gets room to be imperfect, and the app only ever sees clean data.
+
+The normalizer also removes anything that looks like an email address. The agent is told to suggest only public contact channels, such as a company's contact page or LinkedIn, and the code enforces that rule instead of trusting the prompt.
+
+## Streaming the work
+
+A research run takes a while, so a spinner isn't enough. The server streams events to the browser as newline-delimited JSON: status changes, each search query, each page it opens, short summaries of its reasoning, and finally the candidates. A progress rail on the page shows them as they arrive, so you can watch the agent search for local breweries and read their sites.
+
+The server and the browser validate those events against one shared schema, and tests cover that contract. Reasoning text is grouped into sentence-sized chunks and capped, so a talkative model doesn't flood the screen.
+
+## When things go wrong
+
+The agent never throws for expected problems. If the API key is missing, the run ends with one clear notice. If the API call fails, the stream still ends with an error event and a done event, so the browser always gets a complete stream it can render.
+
+Every run is also saved in the database with its criteria, status, start and finish times, result count, and any error. When a run goes wrong, I can see what it was asked and where it stopped.
+
+## What I take into the next agent
+
+- Cap the tools and the turns. Limits keep cost and run time predictable.
+- Be lenient with the model's output and strict at the app's edge.
+- Enforce rules like privacy in code, not just in the prompt.
+- Stream progress. People trust an agent they can watch.
+- Record every run so that failures can be traced instead of guessed at.
+
+Built with Next.js, TypeScript, the Claude API, Zod, Prisma and PostgreSQL.

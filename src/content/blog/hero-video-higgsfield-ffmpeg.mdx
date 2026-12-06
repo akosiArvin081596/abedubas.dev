@@ -1,0 +1,52 @@
+---
+title: "Making This Site's Hero Video with Higgsfield and FFmpeg"
+description: "How the circuit-board loop behind the hero went from one generated image to a seamless, lightweight video, and the rules I follow for generated media."
+date: "2026-12-06"
+tags: ["Generative AI", "Higgsfield", "FFmpeg", "Video"]
+---
+
+Behind the terminal on this site's home page, a dark circuit board loops with pulses of light running through it. It has to stay calm, keep the text readable, and load fast. Here is how I made it, and the rules I follow whenever generated media goes into a product.
+
+## One image first
+
+I started with a still, not a video. I generated the keyframe with GPT Image 2.5 in Higgsfield and kept working on it until it looked right behind the terminal, dark enough for the text on top to stay readable.
+
+Getting the still right first saves time and money. An image is quicker and cheaper to redo than a video, so I settle the look before I pay for motion.
+
+## Image to video, with the same frame at both ends
+
+I animated the keyframe with Seedance 2.5 through the Higgsfield CLI, using the same image as both the first and the last frame. A clip that starts and ends on the same picture has to come back to where it began, which is most of what a loop needs.
+
+Most, but not all. Matching end frames can still leave a seam, because the motion just before the end and just after the start don't quite line up. So I crossfaded the clip into itself with FFmpeg at its calmest point, where it was moving the least, and the seam disappeared.
+
+## Encoding for the web
+
+The finished loop runs 7.3 seconds at 24 frames per second, in three files:
+
+- WebM (VP9) at 1920 by 1080: 614 KB
+- MP4 (H.264) at 1920 by 1080: 1 MB, for browsers without WebM
+- MP4 (H.264) at 1280 by 720: 450 KB, for phones
+
+A 44 KB WebP poster covers everything else.
+
+## Treating it as part of the product
+
+The video is decoration, so it should never cost a visitor anything. On this site, it:
+
+- waits until the browser is idle before it starts
+- doesn't play at all with reduced motion or Save-Data turned on, so those visitors get the poster
+- pauses when the hero scrolls off screen or the tab is hidden
+- has a pause button that remembers your choice for the session
+- hides itself if no source can play, leaving the plain dark backdrop
+
+## A character from a photo
+
+Bintoy, the chat assistant in the corner, is a robot mascot I made in Higgsfield with GPT Image 2.5, using my own photo as the reference image. Starting from a reference keeps the character recognizably mine instead of a generic robot.
+
+The social cards split the work the other way. The background art is generated, but the title on each card is real text that the site draws when it builds the card, so it's always sharp and always correct.
+
+## My rules for generated media
+
+- Use it for decoration, not evidence. The project screenshots on this site are real screens from the apps.
+- Check every frame of a generated video before it ships.
+- Keep files within a size budget, and give every visitor a fallback.

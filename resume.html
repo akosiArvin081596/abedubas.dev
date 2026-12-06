@@ -576,12 +576,14 @@
     }
 
     /* Eight skill categories and six project cards share page two, so the
-       printed skills run a little tighter than on screen. */
+       printed skills run a little tighter than on screen. The tags lost a
+       pixel of padding top and bottom when AI Engineering grew to five
+       lines, which kept the third row of projects on page two. */
     .skills-section { gap: 6px 10px; }
     .skill-category { padding: 5px 10px; }
     .skill-label { margin-bottom: 4px; }
     .skill-tags { gap: 3px; }
-    .skill-tag { padding: 2px 7px; }
+    .skill-tag { padding: 1px 7px; }
 
     /* With nine skill groups, the six featured cards run a little tighter
        too, so all three rows of them stay on page 2. */
@@ -918,12 +920,18 @@
       <span class="skill-tag">Claude API</span>
       <span class="skill-tag">Gemini API</span>
       <span class="skill-tag">OpenAI API</span>
+      <span class="skill-tag">Agents &amp; Tool Use</span>
+      <span class="skill-tag">Structured Output</span>
       <span class="skill-tag">Prompt Engineering</span>
       <span class="skill-tag">RAG</span>
       <span class="skill-tag">Vector Search</span>
       <span class="skill-tag">AI Data Extraction</span>
+      <span class="skill-tag">Multimodal Input</span>
       <span class="skill-tag">Speech-to-Text</span>
       <span class="skill-tag">OCR</span>
+      <span class="skill-tag">Image &amp; Video Generation</span>
+      <span class="skill-tag">Higgsfield</span>
+      <span class="skill-tag">FFmpeg</span>
       <span class="skill-tag">Machine Learning</span>
       <span class="skill-tag">scikit-learn</span>
     </div>

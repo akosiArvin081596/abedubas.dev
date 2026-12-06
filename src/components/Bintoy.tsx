@@ -55,6 +55,17 @@ function answer(question: string, close: () => void): ReactNode {
   if (/\b(hi|hello|hey|kumusta|musta)\b/.test(q)) {
     return <>Hello! Ask me about Arvin&apos;s work, his stack, or how to reach him.</>;
   }
+  // Before the projects answer, so "what AI has he built?" lands here.
+  if (/\b(ai|agents?|llms?|claude|gemini|openai|multimodal|generative)\b/.test(q)) {
+    return (
+      <>
+        He builds AI into products: a research agent that searches and reads
+        the web with the Claude API, Gemini reading PDFs into structured data,
+        a voice-enabled assessment, and this site&apos;s generated video.{" "}
+        {to("/#ai-skills", "His AI skills →")}
+      </>
+    );
+  }
   if (/(project|work|portfolio|built|app)/.test(q)) {
     // The featured projects, or the first few if none is featured.
     const featured = projects.filter((project) => project.featured);
