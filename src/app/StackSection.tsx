@@ -115,6 +115,7 @@ const skillCategories: {
       "Laravel",
       "REST APIs",
       "GraphQL",
+      "C++",
     ],
   },
   {
