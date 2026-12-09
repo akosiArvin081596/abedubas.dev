@@ -53,7 +53,7 @@ export const timeline: TimelineEntry[] = [
       "Gained hands-on experience in software development during my internship at one of the Philippines' largest telecommunications companies. Worked alongside experienced developers, contributing to internal tools and learning industry-standard practices in a corporate environment.",
   },
   {
-    year: "2013 - 2019",
+    year: "June 2013 - December 2019",
     title: "Freelance Web Developer",
     company: "OnlineJobs.ph",
     description:
