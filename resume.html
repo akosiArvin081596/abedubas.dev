@@ -109,6 +109,11 @@
     font-size: 9.2pt;
   }
 
+  .quals { margin: 5px 0 0 14px; }
+  .quals li { font-size: 8.8pt; line-height: 1.45; margin-bottom: 1px; color: var(--text); }
+  .quals li::marker { color: #2563eb; }
+  .quals strong { color: var(--ink); font-weight: 600; }
+
   /* ── Second printed page ── */
   .page-two { margin-top: 0; }
 
@@ -271,43 +276,6 @@
     border: 1px solid var(--line) !important;
   }
 
-  /* ── Strengths ── */
-  .strengths-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 12px;
-  }
-  .strength-card {
-    padding: 7px 11px 8px;
-    background: var(--tint);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    break-inside: avoid;
-  }
-  .strength-title {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 9pt;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .strength-dot {
-    width: 6px; height: 6px;
-    background: #2563eb;
-    border-radius: 1px;
-    flex-shrink: 0;
-  }
-  .strength-proof { font-size: 7.9pt; font-weight: 600; color: var(--brand); line-height: 1.35; margin-top: 3px; }
-  .strength-proof span {
-    font-size: 6.8pt;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-right: 4px;
-  }
-
   /* ── Export buttons ── */
   .export-buttons {
     position: fixed;
@@ -414,7 +382,7 @@
   <div class="header-decor"></div>
   <div class="header-accent"></div>
   <h1>Arvin Baghari Edubas</h1>
-  <div class="subtitle">Full-Stack Software Engineer</div>
+  <div class="subtitle">Product-Minded Full-Stack Engineer</div>
   <div class="contact-row">
     <div class="contact-item">
       <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
@@ -445,7 +413,16 @@
 <div class="body">
 
 <h2><span class="accent"></span> Professional Summary</h2>
-<p class="summary">Full-stack software engineer with <span id="years">13</span> years building for the web, owning products end to end, from client scoping and architecture to deployment and production support. Sole developer of <strong>LogisX</strong>, a trucking dispatch platform in daily production use, and of a regulated investor-onboarding system, working daily in TypeScript, React, Next.js, Node.js and Python on PostgreSQL. <strong>On AWS</strong>, has run containerized apps on EC2 and ECS, with images in ECR and managed databases on RDS, and is ramping up on Lambda, S3 and SST. On Google Cloud, ships serverless, scale-to-zero services on Cloud Run and Kubernetes workloads on GKE, with Terraform, CI/CD on GitHub Actions and event-driven processing through webhooks and queues. Builds LLM features with Gemini and the Claude API, uses Claude Code daily while reviewing every change, and led a team of 4 building government disaster-response systems.</p>
+<p class="summary">Product-minded full-stack engineer with <span id="years">13</span> years building for the web, taking products from idea validation and prototyping through deployment and iteration, mostly as the sole or lead developer for startups and growing businesses.</p>
+<ul class="quals">
+  <li><strong>Ownership from the ground up:</strong> sole developer of LogisX, a trucking dispatch platform taken from first scope to daily production use, and of a regulated investor-onboarding system</li>
+  <li><strong>React, Next.js, TypeScript, Node.js:</strong> daily stack, with Python (FastAPI), PostgreSQL, Redis and REST APIs</li>
+  <li><strong>AWS and serverless:</strong> containerized apps on AWS EC2 and ECS with ECR and RDS; serverless, scale-to-zero services on Google Cloud Run with Cloud Storage and Secret Manager; AWS Lambda, S3, IAM and SST v4 for the same patterns on AWS</li>
+  <li><strong>Event-driven systems:</strong> webhooks, queues (BullMQ) and n8n workflows with idempotent, exactly-once processing, retries, replay and alerts</li>
+  <li><strong>Infrastructure, CI/CD, observability:</strong> Terraform, Docker, Kubernetes (GKE), GitHub Actions with unit and end-to-end tests, Langfuse and OpenTelemetry</li>
+  <li><strong>AI-native development:</strong> Claude Code daily with project rules, CI checks and a review of every change; LLM features in production with Gemini and the Claude API</li>
+  <li><strong>Leadership:</strong> led a team of 4 building government disaster-response systems; sets technical direction with clients and founders</li>
+</ul>
 
 <h2><span class="accent"></span> Work Experience</h2>
 
@@ -456,7 +433,7 @@
   </div>
   <div class="job-company">Alchemy Dev</div>
   <ul>
-    <li>Owned client products end to end in finance, logistics and e-commerce as sole or lead developer, from scoping with clients through architecture, deployment and production support</li>
+    <li>Owned client products in finance, logistics and e-commerce as sole or lead developer, from idea validation and prototyping through architecture, deployment and iteration</li>
     <li><strong>LogisX</strong> (sole developer, in daily production use): architected and built a trucking dispatch and back-office platform covering loads, live GPS tracking over Socket.IO, invoicing and investor payouts, with AI extraction of rate confirmations and receipts (Gemini), broker, ELD and factoring integrations, and CI/CD on GitHub Actions</li>
     <li><strong>DOX</strong>: broker-dealer intelligence platform running serverless on Google Cloud Run (Next.js, FastAPI, PostgreSQL, Redis), with an LLM pipeline that turns SEC filings into schema-validated, structured data</li>
     <li><strong>Obsidian Quant Group</strong>: built regulated investor onboarding as sole developer (two-factor auth, role-based access, PostgreSQL row-level security, hash-chained audit trail), and trading-platform services in Python on Docker and Kubernetes (GKE)</li>
@@ -479,10 +456,10 @@
   </div>
   <div class="job-company">Department of Social Welfare and Development</div>
   <ul>
-    <li>Led a team of 4 in disaster response information management for the Caraga region; built the section's web systems</li>
-    <li><strong>DROMIC Reporting System</strong>: consolidates disaster impact reports from local government units up to the regional office</li>
-    <li><strong>ECT Post Monitoring</strong>: offline-first PWA (React, Dexie) capturing GPS and attachments in the field, synced once online</li>
-    <li>Beneficiary validation and masterlist deduplication systems that score duplicate records for staff review</li>
+    <li>Led a team of 4 as head of the disaster response information management section for the Caraga region, and designed and built the section's web systems</li>
+    <li><strong>DROMIC Reporting System</strong>: multi-level reporting that consolidates disaster impact reports from local government units up to the regional office</li>
+    <li><strong>ECT Post Monitoring</strong>: offline-first PWA (React, Dexie) for field surveyors that captures GPS coordinates and attachments and syncs once back online</li>
+    <li>Beneficiary validation and masterlist deduplication systems that match and score duplicate records across lists for staff review, plus automated regional reporting</li>
   </ul>
   <div class="job-meta">
     <span class="meta-label">Projects</span>
@@ -585,32 +562,10 @@
   <dt>Tools &amp; DevOps</dt><dd>Git, GitHub, Docker, Kubernetes, Terraform, Vercel, CI/CD, Linux, Nginx, Jest, Playwright, Figma, Langfuse, OpenTelemetry</dd>
   <dt>Cybersecurity</dt><dd>Secure Coding, OWASP Top 10, Authentication &amp; Authorization, Access Control, SSL/TLS, Network Security</dd>
   <dt>AI Automation</dt><dd>n8n, Workflow Automation, Webhooks, Scheduled Jobs, Event-Driven Systems, Message Queues, BullMQ, Inngest, GitHub Actions, Web Scraping</dd>
-  <dt>Cloud</dt><dd>Google Cloud (serverless Cloud Run, GKE, Cloud SQL, Cloud Build, Cloud Scheduler, Secret Manager, Cloud Storage, Cloud IAP), AWS (EC2, RDS, ECS, ECR)</dd>
+  <dt>Cloud</dt><dd>Google Cloud (serverless Cloud Run, GKE, Cloud SQL, Cloud Build, Cloud Scheduler, Secret Manager, Cloud Storage, Cloud IAP), AWS (EC2, ECS, ECR, RDS, Lambda, S3, IAM, SQS, SST v4)</dd>
   <dt>AI-Assisted Development</dt><dd>Claude Code (CLI), Cursor AI, Gemini, ChatGPT, AI Pair Programming, AI Code Review, AI-Assisted Refactoring, Edge-Case Discovery, AI-Assisted Documentation</dd>
   <dt>AI Engineering</dt><dd>LLM Integration, Claude API, Gemini API, OpenAI API, Agents &amp; Tool Use, Structured Output, Prompt Engineering, RAG, Vector Search, AI Data Extraction, Multimodal Input, Speech-to-Text, OCR, Image &amp; Video Generation, Higgsfield, FFmpeg, Machine Learning, scikit-learn</dd>
 </dl>
-
-<!-- Mirrors coreStrengths in src/app/SkillsSection.tsx (titles and the
-     production projects that show each one; the site has the descriptions). -->
-<h2><span class="accent"></span> Core Strengths</h2>
-<div class="strengths-grid">
-  <div class="strength-card">
-    <div class="strength-title"><span class="strength-dot"></span>Full-Stack Development</div>
-    <div class="strength-proof"><span>Shipped in</span> Lendy.PH, Vendora POS &amp; E-Commerce</div>
-  </div>
-  <div class="strength-card">
-    <div class="strength-title"><span class="strength-dot"></span>System Architecture</div>
-    <div class="strength-proof"><span>Shipped in</span> LogisX, DROMIC Reporting System</div>
-  </div>
-  <div class="strength-card">
-    <div class="strength-title"><span class="strength-dot"></span>API Design</div>
-    <div class="strength-proof"><span>Shipped in</span> DOX, ECT Post Monitoring</div>
-  </div>
-  <div class="strength-card">
-    <div class="strength-title"><span class="strength-dot"></span>Performance Optimization</div>
-    <div class="strength-proof"><span>Shipped in</span> ECT Beneficiaries Validation, Masterlist Deduplication System</div>
-  </div>
-</div>
 
 <h2><span class="accent"></span> Education</h2>
 <div class="edu-block">
