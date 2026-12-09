@@ -8,35 +8,35 @@ export const timeline: TimelineEntry[] = [
     title: "Software Developer (Contract, Project-Based)",
     company: "Alchemy Dev",
     description:
-      "Worked as a project-based contractor, building and shipping web applications for Alchemy Dev and its clients across finance, logistics, and e-commerce, and taking each project from first scope through production.",
+      "Worked as a project-based contractor, building and shipping full-stack products for Alchemy Dev's clients in finance, logistics and e-commerce as sole or lead developer, from first scope through production. I built LogisX on my own, a trucking dispatch platform in daily use, plus DOX on Google Cloud Run, a regulated investor onboarding flow and Python trading services on Kubernetes. Stack: TypeScript, React, Next.js, Vue, Node.js, Python, FastAPI, PostgreSQL, Docker, Google Cloud and AWS.",
   },
   {
     year: "March 2024 - July 2026",
     title: "Computer Programmer (DRMD-DRIM Section Head)",
     company: "Department of Social Welfare and Development",
     description:
-      "Contributed to disaster response efforts by leading the information management section. Focused on building web-based tools that help teams coordinate relief operations, track beneficiaries, and generate reports—all in service of communities when they need it most.",
+      "Contributed to disaster response efforts by leading a team of 4 in the information management section, and designed and built its web systems: the DROMIC reporting system, an offline-first ECT Post Monitoring app for field surveyors, beneficiary validation and masterlist deduplication. Built with Laravel, Vue, Inertia.js, React, TypeScript and MySQL, all in service of communities when they need it most.",
   },
   {
-    year: "2018 - 2024",
+    year: "February 2018 - March 2024",
     title: "Information Technology Officer",
     company: "Gingoog City Water District",
     description:
-      "Supported the organization by managing IT operations and developing systems for billing, customer records, and inventory. A fulfilling role where I could contribute to improving daily workflows and helping deliver reliable service to the community.",
+      "Supported the organization as its sole developer and IT officer, managing IT operations and servers while building the billing, customer records and inventory systems, first in PHP and then rebuilt as full-stack Laravel apps on MySQL on a VPS, plus an Android app built with Apache Cordova. A fulfilling role where I could help deliver reliable service to the community.",
   },
   {
-    year: "2017 - 2018",
+    year: "September 2017 - February 2018",
     title: "Multimedia Officer",
     company: "Axelum Resources Corporation (Coconut Milk Powder)",
     description:
       "Contributed to employee development by creating audio-visual training modules and instructional content. A meaningful experience in using creativity to support learning, safety awareness, and team growth within the organization.",
   },
   {
-    year: "2016 - 2017",
+    year: "September 2016 - July 2017",
     title: "IT Staff / IT Officer",
     company: "Mindanao Forge Company Inc.",
     description:
-      "Started my career here, handling IT support and maintenance while also developing the company's first mobile e-commerce app. A valuable learning experience that built my foundation in both technical problem-solving and software development.",
+      "Started my career here, handling IT support and maintenance while also developing the company's first mobile e-commerce app with Apache Cordova and a PHP backend. A valuable learning experience that built my foundation in both technical problem-solving and software development.",
   },
   {
     year: "2016",
@@ -46,7 +46,7 @@ export const timeline: TimelineEntry[] = [
       "Completed my degree with a solid foundation in programming, database management, networking, and systems analysis. This education equipped me with the technical knowledge and problem-solving mindset that continues to guide my professional journey.",
   },
   {
-    year: "2015 - 2016",
+    year: "November 2015 - February 2016",
     title: "Software Developer Intern",
     company: "Philippine Long Distance Telephone Company (PLDT)",
     description:
@@ -57,7 +57,7 @@ export const timeline: TimelineEntry[] = [
     title: "Freelance Web Developer",
     company: "OnlineJobs.ph",
     description:
-      "Started freelancing while pursuing my degree and continued through 2019, building websites and web applications for international clients. This experience taught me self-discipline, client communication, and time management—balancing real-world projects with my studies and, later, full-time roles.",
+      "Started freelancing while pursuing my degree and continued through 2019, building websites and web applications for international clients with PHP and later Laravel on MySQL. This experience taught me self-discipline, client communication, and time management—balancing real-world projects with my studies and, later, full-time roles.",
   },
 ];
 

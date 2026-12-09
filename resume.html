@@ -4,328 +4,201 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arvin Baghari Edubas - Resume</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* Resume styles. One navy and one blue on white, neutral greys for the
+     rest, so it reads as a professional document on screen and in print.
+     Inter is the only face, so the PDF looks the same on any machine. */
   @page { margin: 0; size: letter; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  :root {
+    --ink: #0f172a;
+    --text: #334155;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --tint: #f8fafc;
+    --brand: #1d4ed8;
+    --brand-soft: #dbeafe;
+    --navy: #0b1f3a;
+  }
+
   body {
     font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
-    color: #1e293b;
+    color: var(--text);
     font-size: 9.2pt;
     line-height: 1.5;
-    margin: 0;
-    padding: 0;
-    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-    position: relative;
+    background: #e9eef4;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* Subtle dot pattern overlay */
-  body::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background-image: radial-gradient(#cbd5e1 0.5px, transparent 0.5px);
-    background-size: 16px 16px;
-    opacity: 0.3;
-    pointer-events: none;
-  }
-
-  /* ── Resume Container ── */
+  /* ── Resume container ── */
   #resume-content {
     max-width: 8.5in;
-    margin: 0 auto;
+    margin: 24px auto;
     background: #fff;
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 6px 30px rgba(15, 23, 42, 0.12);
   }
 
   /* ── Header ── */
   .header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1e40af 100%);
+    background: var(--navy);
     color: #fff;
-    padding: 20px 48px 16px;
+    padding: 22px 48px 16px;
     position: relative;
-    overflow: hidden;
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.3);
+    border-bottom: 3px solid #2563eb;
   }
-
-  /* Decorative circles */
-  .header::before {
-    content: '';
-    position: absolute;
-    top: -60px; right: 80px;
-    width: 180px; height: 180px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(147, 197, 253, 0.05));
-    filter: blur(1px);
-  }
-  .header::after {
-    content: '';
-    position: absolute;
-    top: 20px; right: -30px;
-    width: 120px; height: 120px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.2), transparent);
-  }
-
-  /* Additional decorative element */
-  .header-decor {
-    position: absolute;
-    bottom: -40px; left: 30%;
-    width: 200px; height: 80px;
-    border-radius: 50%;
-    background: rgba(59, 130, 246, 0.08);
-    filter: blur(2px);
-  }
-
-  /* Accent line at bottom of header */
-  .header-accent {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd, #60a5fa, #3b82f6);
-  }
+  .header-decor, .header-accent { display: none; }
   .header h1 {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 26pt;
+    font-size: 25pt;
     font-weight: 700;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.6px;
+    line-height: 1.1;
     margin-bottom: 4px;
-    position: relative;
-    z-index: 1;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   }
   .header .subtitle {
-    font-size: 11pt;
-    font-weight: 500;
+    font-size: 10pt;
+    font-weight: 600;
     color: #93c5fd;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-    position: relative;
-    z-index: 1;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
+    margin-bottom: 12px;
   }
   .contact-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 16px;
-    font-size: 8.5pt;
-    color: #cbd5e1;
-    position: relative;
-    z-index: 1;
+    gap: 4px 18px;
+    font-size: 8.4pt;
+    color: #dbe4f0;
   }
-  .contact-row a {
-    color: #93c5fd;
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-  .contact-row a:hover {
-    color: #fff;
-  }
-  .contact-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 10px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .contact-item svg {
-    width: 12px; height: 12px;
-    fill: #60a5fa;
-    flex-shrink: 0;
-  }
+  .contact-row a { color: #dbe4f0; text-decoration: none; }
+  .contact-row a:hover { color: #fff; text-decoration: underline; }
+  .contact-item { display: flex; align-items: center; gap: 6px; }
+  .contact-item svg { width: 11px; height: 11px; fill: #93c5fd; flex-shrink: 0; }
 
   /* ── Body ── */
-  .body {
-    padding: 18px 48px 24px;
-    position: relative;
-    background: #ffffff;
-    margin: 0;
-    box-shadow: inset 0 10px 30px -10px rgba(15, 23, 42, 0.05);
-  }
-
-  /* Decorative sidebar accent */
-  .body::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 4px;
-    background: linear-gradient(180deg, #3b82f6 0%, #60a5fa 50%, #93c5fd 100%);
-  }
+  .body { padding: 16px 48px 24px; }
 
   /* ── Section titles ── */
   h2 {
-    font-size: 9pt;
+    font-size: 9.2pt;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #0f172a;
-    margin-top: 16px;
+    letter-spacing: 1.8px;
+    color: var(--ink);
+    margin-top: 15px;
     margin-bottom: 8px;
-    padding-bottom: 6px;
-    border-bottom: none;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid var(--ink);
     display: flex;
     align-items: center;
-    gap: 8px;
-    position: relative;
-  }
-  h2::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #0f172a 0%, #3b82f6 50%, transparent 100%);
+    gap: 7px;
   }
   h2 .accent {
-    width: 10px; height: 10px;
-    background: linear-gradient(135deg, #3b82f6, #60a5fa);
-    border-radius: 2px;
+    width: 4px; height: 11px;
+    background: #2563eb;
+    border-radius: 1px;
     display: inline-block;
-    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
   }
   h2:first-child { margin-top: 0; }
 
   /* ── Summary ── */
   .summary {
-    color: #475569;
+    color: var(--text);
     line-height: 1.55;
     font-size: 9.2pt;
-    margin-bottom: 4px;
-    padding: 8px 14px;
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-    border-left: 3px solid #3b82f6;
-    border-radius: 0 6px 6px 0;
   }
 
   /* ── Second printed page ── */
-  .page-two { margin-top: 16px; }
-
-  /* ── Two-column layout ── */
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 0 24px;
-  }
+  .page-two { margin-top: 0; }
 
   /* ── Jobs ── */
+  /* Each role: title and company with the dates on the right, what was
+     built, then the role's projects and its tools as two labelled rows. */
   .job {
+    padding: 0 0 8px;
     margin-bottom: 8px;
-    padding-left: 16px;
-    border-left: 2px solid;
-    border-image: linear-gradient(180deg, #3b82f6 0%, #e2e8f0 100%) 1;
-    position: relative;
-    padding-bottom: 2px;
+    border-bottom: 1px solid #eef2f6;
   }
-  .job::before {
-    content: '';
-    position: absolute;
-    left: -6px; top: 4px;
-    width: 10px; height: 10px;
-    background: linear-gradient(135deg, #3b82f6, #60a5fa);
-    border-radius: 50%;
-    box-shadow: 0 0 0 3px #fff, 0 2px 4px rgba(59, 130, 246, 0.3);
-  }
+  .job:last-of-type { border-bottom: none; margin-bottom: 0; }
   .job-header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 8px;
-    margin-bottom: 3px;
+    gap: 12px;
+    margin-bottom: 0;
   }
-  .job-role { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px; }
-  .job-title { font-weight: 700; font-size: 9.5pt; color: #0f172a; }
+  .job-title { font-weight: 700; font-size: 9.8pt; color: var(--ink); }
+  .job-company { font-weight: 600; font-size: 8.9pt; color: var(--brand); line-height: 1.3; }
   .job-date {
-    font-size: 7.5pt;
+    font-size: 8.3pt;
     font-weight: 600;
-    color: #fff;
+    color: var(--text);
     white-space: nowrap;
-    background: linear-gradient(135deg, #3b82f6, #60a5fa);
-    padding: 2px 10px;
-    border-radius: 12px;
-    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.25);
   }
-  .job-company {
+  .job ul { margin: 2px 0 0 14px; color: var(--text); }
+  .job li { margin-bottom: 1px; font-size: 8.8pt; line-height: 1.45; padding-left: 1px; }
+  .job li::marker { color: #94a3b8; }
+  .job li strong { color: var(--ink); font-weight: 600; }
+  .job-meta {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    column-gap: 6px;
+    align-items: baseline;
+    margin-top: 4px;
+  }
+  .meta-label {
+    font-size: 6.8pt;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .meta-text { font-size: 8.3pt; line-height: 1.45; color: var(--text); }
+  .chips { display: flex; flex-wrap: wrap; gap: 3px; }
+  .chip {
+    font-size: 7.6pt;
     font-weight: 600;
-    color: #64748b;
-    font-size: 8.5pt;
-    font-style: italic;
+    line-height: 1.35;
+    color: #1e3a8a;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 4px;
+    padding: 0 5px;
+    white-space: nowrap;
   }
-  .job ul { margin-left: 14px; color: #475569; }
-  .job li { margin-bottom: 1px; font-size: 8.8pt; line-height: 1.45; }
 
   /* ── Skills ── */
-  /* Six tracks: a group takes a third of the row, half (.half) for the two
-     AI groups whose long tags would stack one per line in a third, or the
-     whole row (.full) for Cloud's fourteen services. */
-  .skills-section {
+  /* The site's skill groups as a labelled list: group on the left, its
+     skills as one comma-separated line (or two) on the right. */
+  .skills-list {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 8px 10px;
+    grid-template-columns: 150px 1fr;
+    gap: 3px 12px;
   }
-  .skills-section .skill-category { grid-column: span 2; }
-  .skills-section .skill-category.half { grid-column: span 3; }
-  .skills-section .skill-category.full { grid-column: 1 / -1; }
-  .skill-category {
-    padding: 8px 10px;
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-    border-radius: 8px;
-    border: 1px solid #e2e8f0;
-  }
-  .skill-label {
+  .skills-list dt {
+    font-size: 8.4pt;
     font-weight: 700;
-    font-size: 7.5pt;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: #3b82f6;
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
+    color: var(--ink);
+    line-height: 1.45;
   }
-  .skill-label::before {
-    content: '';
-    width: 4px; height: 4px;
-    background: #3b82f6;
-    border-radius: 50%;
-  }
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-  .skill-tag {
-    font-size: 7.5pt;
-    background: #fff;
-    color: #334155;
-    padding: 3px 8px;
-    border-radius: 6px;
-    border: 1px solid #e2e8f0;
-    font-weight: 500;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  }
+  .skills-list dd { font-size: 8.5pt; color: var(--text); line-height: 1.45; }
 
   /* ── Education ── */
   .edu-block {
-    padding: 10px 12px;
-    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-    border-radius: 8px;
-    border-left: 3px solid #3b82f6;
-    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 5px 12px;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-left: 3px solid #2563eb;
+    border-radius: 6px;
   }
-  .edu-degree { font-weight: 700; font-size: 9.2pt; color: #0f172a; }
-  .edu-school { color: #64748b; font-size: 8.5pt; font-weight: 500; margin-top: 1px; }
-  .edu-year {
-    font-size: 7.5pt;
-    color: #fff;
-    font-weight: 600;
-    display: inline-block;
-    margin-left: 4px;
-    background: linear-gradient(135deg, #3b82f6, #60a5fa);
-    padding: 2px 8px;
-    border-radius: 10px;
-  }
+  .edu-degree { font-weight: 700; font-size: 9.2pt; color: var(--ink); }
+  .edu-school { font-weight: 600; font-size: 8.8pt; color: var(--brand); }
+  .edu-school::before { content: '\00B7'; color: #94a3b8; margin-right: 8px; }
+  .edu-year { margin-left: auto; font-size: 8.3pt; font-weight: 600; color: var(--text); }
 
   /* ── Projects ── */
   .projects-grid {
@@ -348,112 +221,94 @@
     text-decoration: none;
     break-inside: avoid;
   }
-  .more-name { font-weight: 700; font-size: 8.5pt; color: #0f172a; line-height: 1.3; }
-  .more-url { font-size: 7pt; color: #3b82f6; line-height: 1.35; word-break: break-all; }
-  .more-desc { font-size: 7.6pt; color: #64748b; line-height: 1.38; margin-top: 2px; }
+  .more-name { font-weight: 700; font-size: 8.5pt; color: var(--ink); line-height: 1.3; }
+  .more-url { font-size: 7pt; color: var(--brand); line-height: 1.35; word-break: break-all; }
+  .more-desc { font-size: 7.6pt; color: var(--muted); line-height: 1.38; margin-top: 2px; }
   .more-tech { font-size: 7pt; font-weight: 600; color: #475569; line-height: 1.35; margin-top: 3px; }
-  .more-note { white-space: nowrap; color: #64748b; }
-  .repo-intro { font-size: 7.6pt; color: #64748b; margin: -4px 0 8px; }
+  .more-note { white-space: nowrap; color: var(--muted); }
+  .repo-intro { font-size: 7.6pt; color: var(--muted); margin: -4px 0 8px; }
   .repo-item { border-left-color: #cbd5e1; }
-  /* From the Repos starts its own printed page, heading and all. */
-  @media print { .repo-section { break-before: page; } }
+  @media print { .repo-section { break-before: auto; margin-top: 14px; } }
   .project-card {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 2px solid #2563eb;
+    border-radius: 6px;
+    padding: 10px 12px;
     position: relative;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  }
-  .project-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd);
   }
   .project-name {
     font-weight: 700;
-    font-size: 9pt;
-    color: #0f172a;
-    margin-bottom: 4px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-size: 9.2pt;
+    color: var(--ink);
+    margin-bottom: 2px;
   }
-  .project-name::before {
-    content: '';
-    width: 6px; height: 6px;
-    background: linear-gradient(135deg, #3b82f6, #60a5fa);
-    border-radius: 2px;
-    flex-shrink: 0;
-  }
+  .project-url { font-size: 7.5pt; color: var(--brand); margin-bottom: 4px; word-break: break-all; }
   .project-desc {
     font-size: 8pt;
-    color: #64748b;
+    color: var(--muted);
     line-height: 1.45;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .project-tech {
     display: flex;
     flex-wrap: wrap;
-    gap: 5px;
+    gap: 4px;
     margin-top: 6px;
     padding-top: 6px;
-    border-top: 1px dashed #e2e8f0;
+    border-top: 1px solid #f1f5f9;
   }
-  .tech-pill {
+  /* One neutral pill for every technology, whatever its class or inline
+     style, so the cards read as a set. */
+  .project-tech .tech-pill {
     font-size: 7pt;
     font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 12px;
+    padding: 1px 7px;
+    border-radius: 4px;
     display: inline-block;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    background: var(--tint) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--line) !important;
   }
-  .tech-pill.laravel { background: linear-gradient(135deg, #fef2f2, #fee2e2); color: #dc2626; border: 1px solid #fecaca; }
-  .tech-pill.vue { background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669; border: 1px solid #a7f3d0; }
-  .tech-pill.mysql { background: linear-gradient(135deg, #fff7ed, #ffedd5); color: #ea580c; border: 1px solid #fed7aa; }
-  .tech-pill.react { background: linear-gradient(135deg, #e0f2fe, #bae6fd); color: #0284c7; border: 1px solid #7dd3fc; }
-  .tech-pill.react-native { background: linear-gradient(135deg, #e0f2fe, #bae6fd); color: #0284c7; border: 1px solid #7dd3fc; }
-  .tech-pill.postgresql { background: linear-gradient(135deg, #eff6ff, #dbeafe); color: #2563eb; border: 1px solid #bfdbfe; }
-  .tech-pill.typescript { background: linear-gradient(135deg, #eff6ff, #dbeafe); color: #1d4ed8; border: 1px solid #bfdbfe; }
-  .tech-pill.nodejs { background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #16a34a; border: 1px solid #a7f3d0; }
-  .tech-pill.tailwind { background: linear-gradient(135deg, #ecfeff, #cffafe); color: #0891b2; border: 1px solid #a5f3fc; }
-  .tech-pill.nextjs { background: linear-gradient(135deg, #f8fafc, #f1f5f9); color: #0f172a; border: 1px solid #e2e8f0; }
 
   /* ── Strengths ── */
   .strengths-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 6px;
-  }
-  .strengths-wrapper {
-    display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px;
+    gap: 8px 12px;
   }
-  .strength-item {
+  .strength-card {
+    padding: 7px 11px 8px;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    break-inside: avoid;
+  }
+  .strength-title {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 8.5pt;
-    font-weight: 500;
-    color: #334155;
-    padding: 5px 8px;
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-    border-radius: 6px;
-    border: 1px solid #e2e8f0;
+    gap: 7px;
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--ink);
   }
   .strength-dot {
-    width: 8px; height: 8px;
-    background: linear-gradient(135deg, #3b82f6, #60a5fa);
-    border-radius: 50%;
+    width: 6px; height: 6px;
+    background: #2563eb;
+    border-radius: 1px;
     flex-shrink: 0;
-    box-shadow: 0 1px 3px rgba(59, 130, 246, 0.3);
+  }
+  .strength-proof { font-size: 7.9pt; font-weight: 600; color: var(--brand); line-height: 1.35; margin-top: 3px; }
+  .strength-proof span {
+    font-size: 6.8pt;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 4px;
   }
 
-  /* ── Export Button ── */
+  /* ── Export buttons ── */
   .export-buttons {
     position: fixed;
     top: 20px;
@@ -468,33 +323,21 @@
     align-items: center;
     gap: 8px;
     padding: 12px 20px;
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    background: var(--navy);
     color: #fff;
     border: none;
-    border-radius: 12px;
+    border-radius: 10px;
     font-family: 'Inter', sans-serif;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     box-shadow: 0 4px 15px rgba(15, 23, 42, 0.3);
-    transition: all 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .export-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.4);
-  }
-  .export-btn:active {
-    transform: translateY(0);
-  }
-  .export-btn svg {
-    width: 18px;
-    height: 18px;
-    fill: currentColor;
-  }
-  .export-btn.loading {
-    pointer-events: none;
-    opacity: 0.7;
-  }
+  .export-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(15, 23, 42, 0.4); }
+  .export-btn:active { transform: translateY(0); }
+  .export-btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .export-btn.loading { pointer-events: none; opacity: 0.7; }
   .export-btn .spinner {
     width: 18px;
     height: 18px;
@@ -503,151 +346,61 @@
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
   }
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
   /* ── Print ── */
   @media print {
-    /* Page 1 runs edge to edge under the header. The later pages get a top
-       and bottom margin, so More Projects, which carries over to page 3,
-       doesn't touch the edge. */
+    /* Page 1's header runs edge to edge. Every page keeps a bottom margin,
+       and the later pages a top one too, so no text touches the edge. */
     @page {
       margin: 30px 0 24px;
       size: letter;
     }
     @page :first {
-      margin: 0;
+      margin: 0 0 24px;
     }
 
     * {
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
-      color-adjust: exact !important;
     }
 
     html, body {
       width: 8.5in;
-      height: 11in;
       margin: 0 !important;
       padding: 0 !important;
       background: #fff !important;
-      font-size: 9.2pt !important;
     }
 
-    body::before { display: none !important; }
+    #resume-content { margin: 0; max-width: none; box-shadow: none; }
 
-    .header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1e40af 100%) !important;
-      padding: 20px 48px 16px !important;
-      margin: 0 !important;
-    }
-
-    .header::before,
-    .header::after,
-    .header-decor {
-      display: block !important;
-    }
-
-    .header-accent {
-      background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd, #60a5fa, #3b82f6) !important;
-    }
-
-    .body {
-      padding: 18px 48px 24px !important;
-      background: #ffffff !important;
-    }
-
-    .body::before {
-      background: linear-gradient(180deg, #3b82f6 0%, #60a5fa 50%, #93c5fd 100%) !important;
-    }
-
-    .page-two { break-before: page; margin-top: 0; padding-top: 0; }
+    .projects-start { break-before: page; }
     h2 { break-after: avoid; }
-    .job, .project-card, .skill-category, .edu-block { break-inside: avoid; }
+    .job, .project-card, .edu-block { break-inside: avoid; }
 
-    .summary {
-      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
-      border-left: 3px solid #3b82f6 !important;
-    }
-
-    .skill-category {
-      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
-    }
-
-    /* Eight skill categories and six project cards share page two, so the
-       printed skills run a little tighter than on screen. The tags lost a
-       pixel of padding top and bottom when AI Engineering grew to five
-       lines, which kept the third row of projects on page two. */
-    .skills-section { gap: 6px 10px; }
-    .skill-category { padding: 5px 10px; }
-    .skill-label { margin-bottom: 4px; }
-    .skill-tags { gap: 3px; }
-    .skill-tag { padding: 1px 7px; }
-
-    /* With nine skill groups, the six featured cards run a little tighter
-       too, so all three rows of them stay on page 2. */
-    .projects-grid { gap: 6px 14px; }
-    .project-card { padding: 7px 12px 8px; }
-    .project-desc { line-height: 1.35; }
+    /* The six featured cards run a little tighter in print. */
+    .projects-grid { gap: 8px 14px; }
+    .project-card { padding: 8px 12px 9px; }
+    .project-desc { line-height: 1.4; }
     .project-tech { margin-top: 5px; padding-top: 5px; }
-    .skills-section + h2 { margin-top: 10px; }
-
-    .edu-block {
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
-    }
-
-    .project-card {
-      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
-    }
-
-    .project-card::before {
-      background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd) !important;
-    }
-
-    .job-date, .edu-year {
-      background: linear-gradient(135deg, #3b82f6, #60a5fa) !important;
-      color: #fff !important;
-    }
-
-    .tech-pill.laravel { background: linear-gradient(135deg, #fef2f2, #fee2e2) !important; }
-    .tech-pill.vue { background: linear-gradient(135deg, #ecfdf5, #d1fae5) !important; }
-    .tech-pill.mysql { background: linear-gradient(135deg, #fff7ed, #ffedd5) !important; }
-    .tech-pill.react, .tech-pill.react-native { background: linear-gradient(135deg, #e0f2fe, #bae6fd) !important; }
-
-    .strength-item {
-      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
-    }
 
     /* Blurred shadows and blur filters print as solid tinted boxes in macOS
-       Preview, so the PDF goes without them. The dots keep their white ring. */
+       Preview, so the PDF goes without them. */
     *, *::before, *::after {
       box-shadow: none !important;
       text-shadow: none !important;
       filter: none !important;
     }
-    .job::before { box-shadow: 0 0 0 3px #fff !important; }
 
     .export-buttons { display: none !important; }
   }
 
-  /* ── Screen-only animations ── */
+  /* ── Screen-only hover states ── */
   @media screen {
-    .project-card {
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .project-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
-    }
-    .skill-tag {
-      transition: all 0.15s ease;
-    }
-    .skill-tag:hover {
-      background: #3b82f6;
-      color: #fff;
-      border-color: #3b82f6;
-    }
+    .project-card { transition: border-color 0.15s ease; }
+    .project-card:hover { border-color: #93c5fd; }
+    .skill-tag { transition: background 0.15s ease, color 0.15s ease; }
+    .skill-tag:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
   }
 </style>
 </head>
@@ -661,7 +414,7 @@
   <div class="header-decor"></div>
   <div class="header-accent"></div>
   <h1>Arvin Baghari Edubas</h1>
-  <div class="subtitle">Information Technologist &amp; Software Engineer</div>
+  <div class="subtitle">Full-Stack Software Engineer</div>
   <div class="contact-row">
     <div class="contact-item">
       <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
@@ -672,7 +425,7 @@
       Butuan City, Agusan del Norte, Philippines
     </div>
   </div>
-  <div class="contact-row" style="margin-top: 6px;">
+  <div class="contact-row" style="margin-top: 4px;">
     <div class="contact-item">
       <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016.02 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
       <a href="https://github.com/akosiArvin081596/">github.com/akosiArvin081596</a>
@@ -692,50 +445,82 @@
 <div class="body">
 
 <h2><span class="accent"></span> Professional Summary</h2>
-<p class="summary">Software engineer with <span id="years">13</span> years of experience on the web, building modern applications end to end with intuitive user experiences, clean code, and scalable architecture. Has collaborated with enterprise teams, government agencies, and startups to deliver solutions built for real-world constraints: security, performance, and reliability at scale. Leads technical teams and translates complex business requirements into reliable software products. Uses AI as a coding partner for ideas, refactors, edge cases, and documentation, while staying accountable for the final decisions.</p>
+<p class="summary">Full-stack software engineer with <span id="years">13</span> years building for the web, owning products end to end: client scoping, architecture, deployment and production support. Sole developer of <strong>LogisX</strong>, a trucking dispatch platform in daily production use, and of a regulated investor-onboarding system. Works daily in TypeScript, React, Next.js, Node.js and Python on PostgreSQL, deploying with Docker to Google Cloud, with hands-on AWS (EC2, RDS, ECS). Ships LLM features in production, from structured extraction with Gemini to agents on the Claude API, and uses Claude Code daily while reviewing every change. Led a team of 4 building government disaster-response systems.</p>
 
 <h2><span class="accent"></span> Work Experience</h2>
 
 <div class="job">
   <div class="job-header">
-    <span class="job-role"><span class="job-title">Software Developer (Contract, Project-Based)</span> <span class="job-company">Alchemy Dev</span></span>
+    <span class="job-title">Software Developer (Contract, Project-Based)</span>
     <span class="job-date">April 2026 &ndash; October 2026</span>
   </div>
+  <div class="job-company">Alchemy Dev</div>
   <ul>
-    <li>Project-based contractor building applications for Alchemy Dev and clients across finance, logistics, and e-commerce</li>
-    <li>Took each project from first scope through production</li>
+    <li>Owned client products end to end in finance, logistics and e-commerce as sole or lead developer, from scoping with clients through architecture, deployment and production support</li>
+    <li><strong>LogisX</strong> (sole developer, in daily production use): architected and built a trucking dispatch and back-office platform covering loads, live GPS tracking over Socket.IO, invoicing and investor payouts, with AI extraction of rate confirmations and receipts (Gemini), broker, ELD and factoring integrations, and CI/CD on GitHub Actions</li>
+    <li><strong>DOX</strong>: broker-dealer intelligence platform running serverless on Google Cloud Run (Next.js, FastAPI, PostgreSQL, Redis), with an LLM pipeline that turns SEC filings into schema-validated, structured data</li>
+    <li><strong>Obsidian Quant Group</strong>: built regulated investor onboarding as sole developer (two-factor auth, role-based access, PostgreSQL row-level security, hash-chained audit trail), and trading-platform services in Python on Docker and Kubernetes (GKE)</li>
+    <li>Event-driven automations (n8n, webhooks, queues) with exactly-once processing and alerts, plus AI agents on the Claude API</li>
   </ul>
+  <div class="job-meta">
+    <span class="meta-label">Projects</span>
+    <span class="chips"><span class="chip">LogisX</span><span class="chip">LogisX Website</span><span class="chip">DOX</span><span class="chip">OQG Investor Onboarding</span><span class="chip">OQG Desk</span><span class="chip">The OQG Recorder</span><span class="chip">SEC Compliance Matrix</span><span class="chip">ACG Readiness Assessment</span><span class="chip">Alchemydev CRM</span><span class="chip">HydroBoost Order Automation</span><span class="chip">Zoey Binxx Expense Scanner</span></span>
+  </div>
+  <div class="job-meta">
+    <span class="meta-label">Tools</span>
+    <span class="meta-text">TypeScript, React, Next.js, Vue, Node.js, Express, Python, FastAPI, PostgreSQL, Redis, Prisma, Docker, Google Cloud (Cloud Run, GKE, Cloud SQL), AWS, GitHub Actions, Claude Code</span>
+  </div>
 </div>
 
 <div class="job">
   <div class="job-header">
-    <span class="job-role"><span class="job-title">Computer Programmer (DRMD-DRIM Section Head)</span> <span class="job-company">Department of Social Welfare and Development</span></span>
+    <span class="job-title">Computer Programmer (DRMD-DRIM Section Head)</span>
     <span class="job-date">March 2024 &ndash; July 2026</span>
   </div>
+  <div class="job-company">Department of Social Welfare and Development</div>
   <ul>
-    <li>Led the information management section supporting disaster response operations</li>
-    <li>Architected and developed web-based tools for relief coordination, beneficiary tracking, and automated reporting</li>
-    <li>Collaborated with cross-functional teams to streamline emergency data workflows</li>
+    <li>Led a team of 4 in disaster response information management for the Caraga region; built the section's web systems</li>
+    <li><strong>DROMIC Reporting System</strong>: consolidates disaster impact reports from local government units up to the regional office</li>
+    <li><strong>ECT Post Monitoring</strong>: offline-first PWA (React, Dexie) capturing GPS and attachments in the field, synced once online</li>
+    <li>Beneficiary validation and masterlist deduplication systems that score duplicate records for staff review</li>
   </ul>
+  <div class="job-meta">
+    <span class="meta-label">Projects</span>
+    <span class="chips"><span class="chip">DROMIC Reporting System</span><span class="chip">ECT Post Monitoring</span><span class="chip">ECT Beneficiaries Validation</span><span class="chip">Masterlist Deduplication System</span><span class="chip">AKIIP Caraga</span></span>
+  </div>
+  <div class="job-meta">
+    <span class="meta-label">Tools</span>
+    <span class="meta-text">Laravel, PHP, Vue, Inertia.js, React, TypeScript, Vite PWA, Dexie, MySQL, Laravel Reverb</span>
+  </div>
 </div>
 
 <div class="job">
   <div class="job-header">
-    <span class="job-role"><span class="job-title">Information Technology Officer</span> <span class="job-company">Gingoog City Water District</span></span>
-    <span class="job-date">2018 &ndash; 2024</span>
+    <span class="job-title">Information Technology Officer</span>
+    <span class="job-date">February 2018 &ndash; March 2024</span>
   </div>
+  <div class="job-company">Gingoog City Water District</div>
   <ul>
-    <li>Managed end-to-end IT operations and infrastructure for the district utility</li>
-    <li>Developed custom systems for billing, customer records management, and inventory tracking</li>
-    <li>Streamlined internal workflows, improving operational efficiency and service reliability</li>
+    <li>Sole developer and IT officer for a city water utility, owning IT operations, servers and infrastructure</li>
+    <li>Built the billing, customer records and inventory systems in PHP, then re-architected them as full-stack Laravel apps on MySQL, hosted on a Linux VPS</li>
+    <li>Built an Android mobile app with Apache Cordova on the same backend</li>
   </ul>
+  <div class="job-meta">
+    <span class="meta-label">Projects</span>
+    <span class="chips"><span class="chip">Billing System</span><span class="chip">Customer Records System</span><span class="chip">Inventory System</span><span class="chip">Android Mobile App</span></span>
+  </div>
+  <div class="job-meta">
+    <span class="meta-label">Tools</span>
+    <span class="meta-text">PHP, Laravel, MySQL, Apache Cordova, Linux VPS</span>
+  </div>
 </div>
 
 <div class="job">
   <div class="job-header">
-    <span class="job-role"><span class="job-title">Multimedia Officer</span> <span class="job-company">Axelum Resources Corporation (Coconut Milk Powder)</span></span>
-    <span class="job-date">2017 &ndash; 2018</span>
+    <span class="job-title">Multimedia Officer</span>
+    <span class="job-date">September 2017 &ndash; February 2018</span>
   </div>
+  <div class="job-company">Axelum Resources Corporation (Coconut Milk Powder)</div>
   <ul>
     <li>Produced audio-visual training modules for employee onboarding, safety, and professional development</li>
   </ul>
@@ -743,212 +528,103 @@
 
 <div class="job">
   <div class="job-header">
-    <span class="job-role"><span class="job-title">IT Staff / IT Officer</span> <span class="job-company">Mindanao Forge Company Inc.</span></span>
-    <span class="job-date">2016 &ndash; 2017</span>
+    <span class="job-title">IT Staff / IT Officer</span>
+    <span class="job-date">September 2016 &ndash; July 2017</span>
   </div>
+  <div class="job-company">Mindanao Forge Company Inc.</div>
   <ul>
     <li>Provided IT support and infrastructure maintenance across the organization</li>
-    <li>Designed and developed the company's first mobile e-commerce application</li>
+    <li>Designed and developed the company's first mobile e-commerce app with Apache Cordova and a PHP backend</li>
   </ul>
+  <div class="job-meta">
+    <span class="meta-label">Projects</span>
+    <span class="chips"><span class="chip">Mobile E-Commerce App</span></span>
+  </div>
+  <div class="job-meta">
+    <span class="meta-label">Tools</span>
+    <span class="meta-text">Apache Cordova, PHP, HTML, CSS, JavaScript</span>
+  </div>
 </div>
 
 <div class="job">
   <div class="job-header">
-    <span class="job-role"><span class="job-title">Software Developer Intern</span> <span class="job-company">Philippine Long Distance Telephone Company (PLDT)</span></span>
-    <span class="job-date">2015 &ndash; 2016</span>
+    <span class="job-title">Software Developer Intern</span>
+    <span class="job-date">November 2015 &ndash; February 2016</span>
   </div>
+  <div class="job-company">Philippine Long Distance Telephone Company (PLDT)</div>
   <ul>
     <li>Contributed to internal tooling projects under senior developer mentorship</li>
-    <li>Gained exposure to enterprise-grade software development practices and workflows</li>
   </ul>
 </div>
 
 <div class="job">
   <div class="job-header">
-    <span class="job-role"><span class="job-title">Freelance Web Developer</span> <span class="job-company">OnlineJobs.ph</span></span>
+    <span class="job-title">Freelance Web Developer</span>
     <span class="job-date">2013 &ndash; 2019</span>
   </div>
+  <div class="job-company">OnlineJobs.ph</div>
   <ul>
-    <li>Delivered websites and web applications for international clients across diverse industries</li>
-    <li>Managed full project lifecycles from requirements gathering through deployment</li>
+    <li>Delivered websites and web applications for international clients, from requirements through deployment</li>
   </ul>
+  <div class="job-meta">
+    <span class="meta-label">Tools</span>
+    <span class="meta-text">PHP, Laravel, MySQL</span>
+  </div>
 </div>
 
-<div class="two-col">
-<div>
-<h2><span class="accent"></span> Education</h2>
-<div class="edu-block">
-  <div class="edu-degree">BS Information Technology</div>
-  <div class="edu-school">Christ the King College <span class="edu-year">Graduated 2016</span></div>
-</div>
-</div>
-<div>
-<h2><span class="accent"></span> Core Strengths</h2>
-<div class="strengths-wrapper">
-  <div class="strength-item"><span class="strength-dot"></span> Full-Stack Development</div>
-  <div class="strength-item"><span class="strength-dot"></span> System Architecture</div>
-  <div class="strength-item"><span class="strength-dot"></span> API Design</div>
-  <div class="strength-item"><span class="strength-dot"></span> Performance Optimization</div>
-</div>
-</div>
-</div><!-- end two-col -->
+
 
 <!-- ══════════ SECOND PAGE ══════════ -->
 <div class="page-two">
 
 <h2><span class="accent"></span> Technical Skills</h2>
-<div class="skills-section">
-  <div class="skill-category">
-    <div class="skill-label">Frontend</div>
-    <div class="skill-tags">
-      <span class="skill-tag">React</span>
-      <span class="skill-tag">Next.js</span>
-      <span class="skill-tag">Vue</span>
-      <span class="skill-tag">Nuxt.js</span>
-      <span class="skill-tag">TypeScript</span>
-      <span class="skill-tag">JavaScript</span>
-      <span class="skill-tag">HTML5</span>
-      <span class="skill-tag">CSS3</span>
-      <span class="skill-tag">Tailwind CSS</span>
-      <span class="skill-tag">Redux</span>
-      <span class="skill-tag">React Query</span>
-      <span class="skill-tag">Framer Motion</span>
-    </div>
+<dl class="skills-list">
+  <dt>Frontend</dt><dd>React, Next.js, Vue, Nuxt.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Redux, React Query, Framer Motion, UI/UX Design, Rapid Prototyping</dd>
+  <dt>Backend</dt><dd>Node.js, Express.js, NestJS, Python, Django, FastAPI, PHP, Laravel, REST APIs, GraphQL</dd>
+  <dt>Database</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, Prisma, Drizzle ORM, Supabase, SQL, Database Design</dd>
+  <dt>Tools &amp; DevOps</dt><dd>Git, GitHub, Docker, Kubernetes, Terraform, Vercel, CI/CD, Linux, Nginx, Jest, Playwright, Figma, Langfuse, OpenTelemetry</dd>
+  <dt>Cybersecurity</dt><dd>Secure Coding, OWASP Top 10, Authentication &amp; Authorization, Access Control, SSL/TLS, Network Security</dd>
+  <dt>AI Automation</dt><dd>n8n, Workflow Automation, Webhooks, Scheduled Jobs, Event-Driven Systems, Message Queues, BullMQ, Inngest, GitHub Actions, Web Scraping</dd>
+  <dt>Cloud</dt><dd>Google Cloud (serverless Cloud Run, GKE, Cloud SQL, Cloud Build, Cloud Scheduler, Secret Manager, Cloud Storage, Cloud IAP), AWS (EC2, RDS, ECS, ECR)</dd>
+  <dt>AI-Assisted Development</dt><dd>Claude Code (CLI), Cursor AI, Gemini, ChatGPT, AI Pair Programming, AI Code Review, AI-Assisted Refactoring, Edge-Case Discovery, AI-Assisted Documentation</dd>
+  <dt>AI Engineering</dt><dd>LLM Integration, Claude API, Gemini API, OpenAI API, Agents &amp; Tool Use, Structured Output, Prompt Engineering, RAG, Vector Search, AI Data Extraction, Multimodal Input, Speech-to-Text, OCR, Image &amp; Video Generation, Higgsfield, FFmpeg, Machine Learning, scikit-learn</dd>
+</dl>
+
+<!-- Mirrors coreStrengths in src/app/SkillsSection.tsx (titles and the
+     production projects that show each one; the site has the descriptions). -->
+<h2><span class="accent"></span> Core Strengths</h2>
+<div class="strengths-grid">
+  <div class="strength-card">
+    <div class="strength-title"><span class="strength-dot"></span>Full-Stack Development</div>
+    <div class="strength-proof"><span>Shipped in</span> Lendy.PH, Vendora POS &amp; E-Commerce</div>
   </div>
-  <div class="skill-category">
-    <div class="skill-label">Backend</div>
-    <div class="skill-tags">
-      <span class="skill-tag">Node.js</span>
-      <span class="skill-tag">Express.js</span>
-      <span class="skill-tag">NestJS</span>
-      <span class="skill-tag">Python</span>
-      <span class="skill-tag">Django</span>
-      <span class="skill-tag">FastAPI</span>
-      <span class="skill-tag">PHP</span>
-      <span class="skill-tag">Laravel</span>
-      <span class="skill-tag">REST APIs</span>
-      <span class="skill-tag">GraphQL</span>
-    </div>
+  <div class="strength-card">
+    <div class="strength-title"><span class="strength-dot"></span>System Architecture</div>
+    <div class="strength-proof"><span>Shipped in</span> LogisX, DROMIC Reporting System</div>
   </div>
-  <div class="skill-category">
-    <div class="skill-label">Database</div>
-    <div class="skill-tags">
-      <span class="skill-tag">PostgreSQL</span>
-      <span class="skill-tag">MySQL</span>
-      <span class="skill-tag">MongoDB</span>
-      <span class="skill-tag">Redis</span>
-      <span class="skill-tag">Prisma</span>
-      <span class="skill-tag">Drizzle ORM</span>
-      <span class="skill-tag">Supabase</span>
-      <span class="skill-tag">SQL</span>
-      <span class="skill-tag">Database Design</span>
-    </div>
+  <div class="strength-card">
+    <div class="strength-title"><span class="strength-dot"></span>API Design</div>
+    <div class="strength-proof"><span>Shipped in</span> DOX, ECT Post Monitoring</div>
   </div>
-  <div class="skill-category">
-    <div class="skill-label">Tools &amp; DevOps</div>
-    <div class="skill-tags">
-      <span class="skill-tag">Git</span>
-      <span class="skill-tag">GitHub</span>
-      <span class="skill-tag">Docker</span>
-      <span class="skill-tag">Vercel</span>
-      <span class="skill-tag">CI/CD</span>
-      <span class="skill-tag">Linux</span>
-      <span class="skill-tag">Nginx</span>
-      <span class="skill-tag">Jest</span>
-      <span class="skill-tag">Playwright</span>
-      <span class="skill-tag">Figma</span>
-      <span class="skill-tag">Langfuse</span>
-      <span class="skill-tag">OpenTelemetry</span>
-    </div>
-  </div>
-  <div class="skill-category">
-    <div class="skill-label">Cybersecurity</div>
-    <div class="skill-tags">
-      <span class="skill-tag">Secure Coding</span>
-      <span class="skill-tag">OWASP Top 10</span>
-      <span class="skill-tag">Authentication &amp; Authorization</span>
-      <span class="skill-tag">Access Control</span>
-      <span class="skill-tag">SSL/TLS</span>
-      <span class="skill-tag">Network Security</span>
-    </div>
-  </div>
-  <div class="skill-category">
-    <div class="skill-label">AI Automation</div>
-    <div class="skill-tags">
-      <span class="skill-tag">n8n</span>
-      <span class="skill-tag">Workflow Automation</span>
-      <span class="skill-tag">Webhooks</span>
-      <span class="skill-tag">Scheduled Jobs</span>
-      <span class="skill-tag">BullMQ</span>
-      <span class="skill-tag">Inngest</span>
-      <span class="skill-tag">GitHub Actions</span>
-      <span class="skill-tag">Web Scraping</span>
-    </div>
-  </div>
-  <div class="skill-category full">
-    <div class="skill-label">Cloud</div>
-    <div class="skill-tags">
-      <span class="skill-tag">AWS</span>
-      <span class="skill-tag">EC2</span>
-      <span class="skill-tag">RDS</span>
-      <span class="skill-tag">ECS</span>
-      <span class="skill-tag">ECR</span>
-      <span class="skill-tag">Google Cloud</span>
-      <span class="skill-tag">Cloud Run</span>
-      <span class="skill-tag">GKE</span>
-      <span class="skill-tag">Cloud SQL</span>
-      <span class="skill-tag">Cloud Build</span>
-      <span class="skill-tag">Cloud Scheduler</span>
-      <span class="skill-tag">Secret Manager</span>
-      <span class="skill-tag">Cloud Storage</span>
-      <span class="skill-tag">Cloud IAP</span>
-    </div>
-  </div>
-  <div class="skill-category half">
-    <div class="skill-label">AI-Assisted Development</div>
-    <div class="skill-tags">
-      <span class="skill-tag">Claude Code (CLI)</span>
-      <span class="skill-tag">Cursor AI</span>
-      <span class="skill-tag">Gemini</span>
-      <span class="skill-tag">ChatGPT</span>
-      <span class="skill-tag">AI Pair Programming</span>
-      <span class="skill-tag">AI Code Review</span>
-      <span class="skill-tag">AI-Assisted Refactoring</span>
-      <span class="skill-tag">Edge-Case Discovery</span>
-      <span class="skill-tag">AI-Assisted Documentation</span>
-    </div>
-  </div>
-  <div class="skill-category half">
-    <div class="skill-label">AI Engineering</div>
-    <div class="skill-tags">
-      <span class="skill-tag">LLM Integration</span>
-      <span class="skill-tag">Claude API</span>
-      <span class="skill-tag">Gemini API</span>
-      <span class="skill-tag">OpenAI API</span>
-      <span class="skill-tag">Agents &amp; Tool Use</span>
-      <span class="skill-tag">Structured Output</span>
-      <span class="skill-tag">Prompt Engineering</span>
-      <span class="skill-tag">RAG</span>
-      <span class="skill-tag">Vector Search</span>
-      <span class="skill-tag">AI Data Extraction</span>
-      <span class="skill-tag">Multimodal Input</span>
-      <span class="skill-tag">Speech-to-Text</span>
-      <span class="skill-tag">OCR</span>
-      <span class="skill-tag">Image &amp; Video Generation</span>
-      <span class="skill-tag">Higgsfield</span>
-      <span class="skill-tag">FFmpeg</span>
-      <span class="skill-tag">Machine Learning</span>
-      <span class="skill-tag">scikit-learn</span>
-    </div>
+  <div class="strength-card">
+    <div class="strength-title"><span class="strength-dot"></span>Performance Optimization</div>
+    <div class="strength-proof"><span>Shipped in</span> ECT Beneficiaries Validation, Masterlist Deduplication System</div>
   </div>
 </div>
 
-<h2><span class="accent"></span> Selected Projects</h2>
+<h2><span class="accent"></span> Education</h2>
+<div class="edu-block">
+  <span class="edu-degree">Bachelor of Science in Information Technology</span>
+  <span class="edu-school">Christ the King College</span>
+  <span class="edu-year">2016</span>
+</div>
+
+<h2 class="projects-start"><span class="accent"></span> Selected Projects</h2>
 <div class="projects-grid">
   <!-- Mirrors the featured projects in src/data/projects.ts: live links only, never GitHub. -->
   <a href="https://app.logisx.com/" target="_blank" rel="noopener noreferrer" class="project-card" style="text-decoration:none;color:inherit;cursor:pointer;">
     <div class="project-name">LogisX</div>
-    <div style="font-size:7.5pt;color:#3b82f6;margin-bottom:4px;word-break:break-all;">app.logisx.com</div>
+    <div class="project-url">app.logisx.com</div>
     <div class="project-desc">Dispatch and back-office platform for a trucking carrier. Loads come in from broker rate confirmations, then flow through driver dispatch with live GPS tracking, expenses, invoicing and an investor payout ledger.</div>
     <div class="project-tech">
       <span class="tech-pill vue">Vue</span>
@@ -960,7 +636,7 @@
   </a>
   <a href="https://app.lendyph.com/" target="_blank" rel="noopener noreferrer" class="project-card" style="text-decoration:none;color:inherit;cursor:pointer;">
     <div class="project-name">Lendy.PH</div>
-    <div style="font-size:7.5pt;color:#3b82f6;margin-bottom:4px;word-break:break-all;">app.lendyph.com</div>
+    <div class="project-url">app.lendyph.com</div>
     <div class="project-desc">Cloud lending management system for Philippine cooperatives and lending businesses: borrowers, loan applications and approvals, payment schedules, collections and share capital in one platform.</div>
     <div class="project-tech">
       <span class="tech-pill nextjs">Next.js</span>
@@ -971,7 +647,7 @@
   </a>
   <a href="https://app.vendoraph.com/" target="_blank" rel="noopener noreferrer" class="project-card" style="text-decoration:none;color:inherit;cursor:pointer;">
     <div class="project-name">Vendora POS &amp; E-Commerce</div>
-    <div style="font-size:7.5pt;color:#3b82f6;margin-bottom:4px;word-break:break-all;">app.vendoraph.com</div>
+    <div class="project-url">app.vendoraph.com</div>
     <div class="project-desc">Point-of-sale and inventory system for retailers with an e-commerce storefront built in, on the web and on mobile.</div>
     <div class="project-tech">
       <span class="tech-pill nextjs">Next.js</span>
@@ -982,7 +658,7 @@
   </a>
   <a href="https://dromic.dswd-caraga-drmd.online/" target="_blank" rel="noopener noreferrer" class="project-card" style="text-decoration:none;color:inherit;cursor:pointer;">
     <div class="project-name">DROMIC Reporting System</div>
-    <div style="font-size:7.5pt;color:#3b82f6;margin-bottom:4px;word-break:break-all;">dromic.dswd-caraga-drmd.online</div>
+    <div class="project-url">dromic.dswd-caraga-drmd.online</div>
     <div class="project-desc">Multi-level government reporting system for DSWD Caraga that tracks disaster incidents and consolidates impact reports from local government units.</div>
     <div class="project-tech">
       <span class="tech-pill laravel">Laravel</span>
@@ -993,7 +669,7 @@
   </a>
   <a href="https://dox.alchemydev.io/" target="_blank" rel="noopener noreferrer" class="project-card" style="text-decoration:none;color:inherit;cursor:pointer;">
     <div class="project-name">DOX</div>
-    <div style="font-size:7.5pt;color:#3b82f6;margin-bottom:4px;word-break:break-all;">dox.alchemydev.io</div>
+    <div class="project-url">dox.alchemydev.io</div>
     <div class="project-desc">Broker-dealer intelligence platform for clearing-services teams, turning a live feed of regulatory filings into prospects worth calling.</div>
     <div class="project-tech">
       <span class="tech-pill nextjs">Next.js</span>
@@ -1004,7 +680,7 @@
   </a>
   <a href="https://ect-post-monitoring.abedubas.dev/" target="_blank" rel="noopener noreferrer" class="project-card" style="text-decoration:none;color:inherit;cursor:pointer;">
     <div class="project-name">ECT Post Monitoring</div>
-    <div style="font-size:7.5pt;color:#3b82f6;margin-bottom:4px;word-break:break-all;">ect-post-monitoring.abedubas.dev</div>
+    <div class="project-url">ect-post-monitoring.abedubas.dev</div>
     <div class="project-desc">Offline-first app for DSWD Caraga field surveyors who interview Emergency Cash Transfer beneficiaries after a disaster. It records GPS coordinates and attachments and syncs once the device is back online.</div>
     <div class="project-tech">
       <span class="tech-pill react">React</span>
