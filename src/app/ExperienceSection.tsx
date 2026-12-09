@@ -29,7 +29,7 @@ export const timeline: TimelineEntry[] = [
     title: "Multimedia Officer",
     company: "Axelum Resources Corporation (Coconut Milk Powder)",
     description:
-      "Contributed to employee development by creating audio-visual training modules and instructional content. A meaningful experience in using creativity to support learning, safety awareness, and team growth within the organization.",
+      "Contributed to employee development by creating audio-visual training modules and instructional content, and built a web-based training portal in Laravel where employees, especially new hires, watch the videos as their guide. A meaningful experience in using creativity to support learning, safety awareness, and team growth within the organization.",
   },
   {
     year: "September 2016 - July 2017",
